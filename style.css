@@ -1,0 +1,211 @@
+:root {
+    /* Color Palette - Aurora Borealis */
+    --bg-gradient-start: #01161e;
+    --bg-gradient-end: #000a0d;
+    
+    --calc-bg: rgba(255, 255, 255, 0.03);
+    --calc-border: rgba(0, 245, 212, 0.1);
+    --calc-shadow: 0 0 40px rgba(0, 245, 212, 0.15), 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+    --btn-active: rgba(255, 255, 255, 0.15);
+    
+    --btn-op-bg: rgba(0, 245, 212, 0.1);
+    --btn-op-text: #00f5d4;
+    --btn-op-hover: rgba(0, 245, 212, 0.2);
+    
+    --btn-action-bg: rgba(254, 109, 115, 0.1);
+    --btn-action-text: #fe6d73;
+    --btn-action-hover: rgba(254, 109, 115, 0.2);
+    
+    --btn-eq-bg: linear-gradient(135deg, #00f5d4, #00bbf9);
+    --btn-eq-hover: linear-gradient(135deg, #00e0c0, #00a6de);
+    --btn-eq-shadow: 0 8px 20px rgba(0, 245, 212, 0.3);
+
+    /* Typography */
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevent scrolling if not needed */
+}
+
+.calculator-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    background: var(--calc-bg);
+    border: 1px solid var(--calc-border);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--calc-shadow);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Display Area */
+.display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 16px 8px;
+    min-height: 120px;
+    gap: 8px;
+    word-break: break-all;
+}
+
+.expression-container {
+    min-height: 24px;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-align: right;
+    width: 100%;
+    overflow: hidden;
+}
+
+.preview-container {
+    color: var(--text-primary);
+    font-size: 3rem;
+    font-weight: 500;
+    text-align: right;
+    width: 100%;
+    line-height: 1.1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+}
+
+.preview-container::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+/* Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    outline: none;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: 500;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    background: var(--btn-active);
+    transform: scale(0.95);
+}
+
+/* Specific Button Styles */
+.span-2 {
+    grid-column: span 2;
+}
+
+.operator {
+    background: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    font-size: 1.6rem;
+}
+
+.operator:hover {
+    background: var(--btn-op-hover);
+}
+
+.action {
+    background: var(--btn-action-bg);
+    color: var(--btn-action-text);
+}
+
+.action:hover {
+    background: var(--btn-action-hover);
+}
+
+.equals {
+    background: var(--btn-eq-bg);
+    box-shadow: var(--btn-eq-shadow);
+    color: white;
+}
+
+.equals:hover {
+    background: var(--btn-eq-hover);
+    box-shadow: 0 12px 24px rgba(0, 245, 212, 0.5);
+}
+
+/* Highlight state for keyboard interaction */
+.btn.keyboard-active {
+    transform: scale(0.92) !important;
+    filter: brightness(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 20px;
+        gap: 16px;
+    }
+    
+    .btn {
+        padding: 14px;
+        font-size: 1.3rem;
+        border-radius: 12px;
+    }
+    
+    .keypad {
+        gap: 10px;
+    }
+    
+    .preview-container {
+        font-size: 2.5rem;
+    }
+}
